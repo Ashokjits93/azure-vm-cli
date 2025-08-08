@@ -1,0 +1,19 @@
+az group create --name myResourceGroup1 --location westus
+
+az network vnet create --resource-group myResourceGroup1 --name myVnet1 --address-prefix 10.13.0.0/16 --subnet-name mySubnet1 --subnet-prefix 10.13.10.0/24
+
+az network public-ip create --resource-group myResourceGroup1 --name myPublicIP1 
+
+az network nsg create --resource-group myResourceGroup1 --name myNetworkSecurityGroup1
+
+az network nsg rule create --resource-group myResourceGroup1 --nsg-name myNetworkSecurityGroup1 --name myNetworkSecurityGroupRuleSSH1 --protocol tcp --priority 1000 --destination-port-range 3389 --access allow
+
+az network nsg rule create --resource-group myResourceGroup1 --nsg-name myNetworkSecurityGroup1 --name myNetworkSecurityGroupRuleWeb1 --protocol tcp --priority 1001 --destination-port-range 80 --access allow
+
+az network nsg show --resource-group myResourceGroup1 --name myNetworkSecurityGroup1
+
+az network nic create --resource-group myResourceGroup1 --name myNic1 --vnet-name myVnet1 --subnet mySubnet1 --public-ip-address myPublicIP1 --network-security-group myNetworkSecurityGroup1
+
+az vm availability-set create --resource-group myResourceGroup1 --name myAvailabilitySet1
+
+az vm create --resource-group myResourceGroup1 --name myVM1 --location westus --availability-set myAvailabilitySet1 --nics myNic1 --image Win2016Datacenter --admin-username azureuser --admin-password  Tmi@1992199292 --size Standard_B1s
